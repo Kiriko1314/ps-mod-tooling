@@ -71,9 +71,11 @@ python tools/recount.py
 | 自研 mod 数 | 3 | `mods/` 下子目录数 |
 | 自研 C# 文件数 | 11 | `mods/**/*.cs` |
 | 自研 C# 代码行数 | 925 | 上述文件行数求和 |
-| Harmony patch 目标数 | 20 | 源码里 `[HarmonyPatch(` 出现次数 |
+| Harmony 补丁点 | 20 | 源码里 `[HarmonyPatch(` 出现次数（平衡括号解析，`typeof(X),"m"`、`"Ns.Type","m"`、`typeof(X),nameof(X.M)` 三种写法都认） |
+| 唯一「类型+方法」目标 | 20 | 上述补丁点按目标去重 |
+| 唯一被挂类型 | 13 | 目标里的类型名去重 |
 | 工具脚本数 | 7 | `tools/` 文件数 |
-| 工具脚本行数 | 501 | 上述文件行数求和 |
+| 工具脚本行数 | 562 | 上述文件行数求和 |
 | 变更清单条目数 | 13 | `manifest/tweaks.json` 条目 |
 | 变更清单对账一致 | 12 | 逐条验：impl 类名在源码存在 且 to 数值字面量在源码出现 |
 | 变更清单对账不一致 | 0 | 同上，期望恒为 0 |
@@ -116,6 +118,8 @@ pwsh -File tools/build_all.ps1
 
 - **本仓库不含 LICENSE 文件。** 公开仅用于作品集展示，未授予任何开源许可；无 LICENSE 即默认保留版权。
 - 仓库涉及的第三方 mod 均为 Steam 创意工坊订阅内容，其作者分别已在 `manifest/tweaks.json` 的 `author` 字段署名。**这些 mod 本体、其反编译产物与本地化文本一律未随本仓库分发。**
+- 游戏本体《Probably Stolen – Cyberpunk Shopkeeper Sim》（中文译名《深空当铺》）由 **Questing Goose Studio** 开发（开发者 Bei Ning，网名 Amba）、**tinyBuild** 发行，版权归其权利人。本仓库关于游戏机制的全部内容均为对公开发行版本的逆向研究记录，不含游戏本体代码、美术资源或本地化文本。
+- 仓库里唯一的图片资产 `mods/better_doctor/Textures/Items/jt3_icon.png` 是我自己程序化生成的 8 色调色板像素稿（256×256 / 1090 字节 / 无 tEXt·iTXt·eXIf 元数据），非取自游戏资源包；可在游戏安装目录内做全量 png 哈希比对自证（无同哈希文件）。
 - 若任一原作者认为本仓库的补丁描述或机制分析不宜公开，联系即删。
 - 归属可验证：提交邮箱使用 GitHub noreply 地址（带用户数字 ID 前缀），不伪造提交日期。
 
