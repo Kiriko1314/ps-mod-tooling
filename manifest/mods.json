@@ -1,0 +1,31 @@
+{
+  "mods": [
+    {
+      "dir": "better_doctor",
+      "id": "local.better_doctor",
+      "name": "更好的博士（zhb自用）",
+      "version": "1.0.0",
+      "cs_files": 6,
+      "cs_lines": 392,
+      "shipped_binaries": 0
+    },
+    {
+      "dir": "better_turbo",
+      "id": "local.better_turbo",
+      "name": "更好的涡轮增压器（zhb自用）",
+      "version": "1.0.0",
+      "cs_files": 1,
+      "cs_lines": 83,
+      "shipped_binaries": 0
+    },
+    {
+      "dir": "zhb_tweaks",
+      "id": "local.zhb_tweaks",
+      "name": "zhb 数值定制包（自用）",
+      "version": "1.0.0",
+      "cs_files": 4,
+      "cs_lines": 450,
+      "shipped_binaries": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "mods_self_authored": 3,
+  "self_authored_cs_files": 11,
+  "self_authored_cs_lines": 925,
+  "harmony_patch_targets": 20,
+  "tool_scripts": 7,
+  "tool_script_lines": 501,
+  "tweak_entries": 13,
+  "tweak_replay_consistent": 12,
+  "tweak_replay_mismatch": 0,
+  "tweak_record_only": 1,
+  "wine_pool_entries": 38,
+  "wine_weight_total": 1000000,
+  "files_total": 42,
+  "bytes_total": 106501
+}

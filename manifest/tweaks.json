@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "note": "对第三方 mod 的改动以清单描述，不搬运其源码/二进制/本地化文本",
+  "entries": [
+    {
+      "id": "T-01",
+      "mod": "brewing_expansion",
+      "author": "xuxu",
+      "target": "BrewingExpansion.Formal.RemainingConsumables.ReduceCrime",
+      "field": "逍遥法外香水 每次消除罪证",
+      "from": 2000,
+      "to": 6666,
+      "impl": "BrewReduceCrimePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-02",
+      "mod": "brewing_expansion",
+      "author": "xuxu",
+      "target": "BrewingExpansion.Formal.RemainingConsumables.ReduceCrime",
+      "field": "法外狂徒香水 每次消除罪证",
+      "from": 20000,
+      "to": 66666,
+      "impl": "BrewReduceCrimePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-03",
+      "mod": "brewing_expansion",
+      "author": "xuxu",
+      "target": "BrewingExpansion.Formal.RemainingConsumables.TradeFeature",
+      "field": "魅惑香水 买/卖价修正幅度",
+      "from": 20,
+      "to": 30,
+      "impl": "BrewTradeFeaturePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-04",
+      "mod": "brewing_expansion",
+      "author": "xuxu",
+      "target": "brewing_expansion/manifest.xml ModVersion",
+      "field": "版本串需可被 tobacco_expansion 的 Version.TryParse 解析",
+      "from": "3.6.8.6-zhb1",
+      "to": "3.6.8.60",
+      "impl": null,
+      "verify": "record",
+      "note": "带 -zhb1 后缀解析失败会让烟草整 mod 自我禁用，存档内 te_* 物品全变 dummy 并崩"
+    },
+    {
+      "id": "T-05",
+      "mod": "brewing_expansion",
+      "author": "xuxu",
+      "target": "ModHelper.GetLocalized",
+      "field": "八语香水描述与酒窖告示的文案覆盖",
+      "from": "第三方原文",
+      "to": "改写文案（文本载体不随仓库分发）",
+      "impl": "TextPatches",
+      "verify": "code"
+    },
+    {
+      "id": "T-06",
+      "mod": "tobacco_expansion",
+      "author": "xuxu",
+      "target": "TobaccoExpansion.Overlabels.InspectSale",
+      "field": "贴牌被验货顾客揭穿的声望惩罚",
+      "from": -10,
+      "to": 0,
+      "impl": "TobaccoInspectSalePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-07",
+      "mod": "tobacco_expansion",
+      "author": "xuxu",
+      "target": "TobaccoExpansion.RegionalInspection.Expose",
+      "field": "顾客当场鉴别的声望惩罚",
+      "from": -2,
+      "to": 0,
+      "impl": "TobaccoExposePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-08",
+      "mod": "upperdistrict",
+      "author": "我是卡奴m",
+      "target": "UpperDistrict.Native.Core.ExpeditionRules.Quote",
+      "field": "上层区/治安部/酒窖/金库 + 烟店 的声望额度",
+      "from": "按地点扣减",
+      "to": 0,
+      "impl": "UpperQuotePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-09",
+      "mod": "upperdistrict",
+      "author": "我是卡奴m",
+      "target": "UpperDistrict.Native.Core.DistrictRules.ThiefLevel",
+      "field": "小偷等级分档阈值",
+      "from": [
+        20,
+        80,
+        140,
+        260
+      ],
+      "to": [
+        15,
+        50,
+        100,
+        170
+      ],
+      "impl": "UpperThiefLevelPatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-10",
+      "mod": "upperdistrict",
+      "author": "我是卡奴m",
+      "target": "UpperDistrict.Native.ModEntry.Deposit",
+      "field": "终端投钱经验增量",
+      "from": 5,
+      "to": 15,
+      "impl": "UpperDepositPatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-11",
+      "mod": "upperdistrict",
+      "author": "我是卡奴m",
+      "target": "UpperDistrict.Native.ModEntry.Arrive / ArriveFactory",
+      "field": "每日随机警戒上限区间（Random.Range 上界开区间，语义上限 150）",
+      "from": [
+        30,
+        61
+      ],
+      "to": [
+        100,
+        151
+      ],
+      "impl": "UpperArrivePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-12",
+      "mod": "upperdistrict",
+      "author": "我是卡奴m",
+      "target": "UpperDistrict.Native.ModEntry.Arrive",
+      "field": "酒窖基础警戒上限（只在 Range 邻域外按精确常量替换，避免误伤同源随机）",
+      "from": 40,
+      "to": 250,
+      "impl": "UpperArrivePatch",
+      "verify": "code"
+    },
+    {
+      "id": "T-13",
+      "mod": "upperdistrict",
+      "author": "我是卡奴m",
+      "target": "UpperDistrict.Native.Core.LootProbabilityCatalog.Get",
+      "field": "酒窖出货池构成",
+      "from": "57 款",
+      "to": "38 款",
+      "impl": "UpperWinePoolPatch",
+      "verify": "code",
+      "note": "剔除 1 款杂酒 + 18 款常见单果酒；38 款权重等比放大回总权重 1000000，逐条见 mods/zhb_tweaks/src/TweakData.cs"
+    }
+  ]
+}
