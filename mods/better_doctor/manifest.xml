@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>local.better_doctor</ID>
+  <Name>更好的博士（zhb自用）</Name>
+  <Author>Kiriko1314</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>博士第四档 JACKSON3：周一超科技专场铺满柜台，其余天机器材料+模组+水培种子。/ Doctor tier-4: Monday hypertech-only counter, other days machines + modules + hydroponic seeds.</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>BetterDoctor.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

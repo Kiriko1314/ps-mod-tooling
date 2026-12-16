@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>local.better_turbo</ID>
+  <Name>更好的涡轮增压器（zhb自用）</Name>
+  <Author>Kiriko1314</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>一次增压跑完整程：水培舱、DNA编辑器、净水器。/ One boost completes the whole job for Hydroponics, DNA Manipulator and Purifier.</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>BetterTurbo.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>
