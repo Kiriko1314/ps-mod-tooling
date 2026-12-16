@@ -1,0 +1,11 @@
+# 构建产物：仓库只分发源码，产物由 tools/build_all.ps1 现算
+bin/
+obj/
+*.dll
+*.pdb
+
+# 本地环境与临时物
+.env
+_build_log.txt
+__pycache__/
+*.log
