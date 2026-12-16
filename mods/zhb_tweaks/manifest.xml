@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>local.zhb_tweaks</ID>
+  <Name>zhb 数值定制包（自用）</Name>
+  <Author>Kiriko1314</Author>
+  <ModVersion>1.0.0</ModVersion>
+  <Description>对工坊原版酿酒/香烟/上层区做外科式数值定制：香水 66666/6666/±30% 与八语描述、贴牌与巡检免声望、上层区无声望扣除+小偷阈值+警戒上限+酒池 38 款+酒窖告示。不替换原 mod，仅挂钩改数值。/ Surgical numeric tweaks over workshop Brewing/Tobacco/UpperDistrict originals.</Description>
+  <GameVersions>
+    <Version>0.46D</Version>
+  </GameVersions>
+  <Prerequisites>
+    <Mod>brewing_expansion</Mod>
+    <Mod>tobacco_expansion</Mod>
+    <Mod>upperdistrict</Mod>
+  </Prerequisites>
+  <Assemblies>
+    <Assembly>ZhbTweaks.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>

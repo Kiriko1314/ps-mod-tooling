@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- 桩程序集：程序集名与上层区 mod 完全一致，仅编译期提供类型形状；
+         不随 mod 分发，运行时按程序集名解析到真实 UpperDistrict 程序集。 -->
+    <AssemblyName>UpperDistrict</AssemblyName>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>11.0</LangVersion>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>
