@@ -31,12 +31,70 @@ def cs_files(base):
     return out
 
 
+def split_top(s):
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur)
+    return out
+
+
+def parse_patch_args(argstr):
+    """typeof(X),"m" / "Ns.Type","m" / typeof(X),nameof(X.M) 三种写法都认。"""
+    ty = me = None
+    for a in split_top(argstr):
+        a = a.strip()
+        if a.startswith("typeof(") and a.endswith(")"):
+            ty = a[7:-1].strip()
+        elif a.startswith("nameof(") and a.endswith(")"):
+            me = a[7:-1].strip().rsplit(".", 1)[-1]
+        elif a.startswith('"'):
+            v = a.strip('"')
+            if ty is None and "." in v:
+                ty = v
+            elif me is None:
+                me = v
+    return ty, me
+
+
+def patch_attrs(text):
+    out = []
+    for m in re.finditer(r"\[HarmonyPatch\(", text):
+        i = m.end() - 1
+        depth = 0
+        for j in range(i, len(text)):
+            if text[j] == "(":
+                depth += 1
+            elif text[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    out.append(text[i + 1:j])
+                    break
+    return out
+
+
 def main():
     mods_dir = os.path.join(ROOT, "mods")
     tools_dir = os.path.join(ROOT, "tools")
     cs = cs_files(mods_dir)
     cs_lines = sum(len(read(p).splitlines()) for p in cs)
-    patch_targets = sum(len(re.findall(r"\[HarmonyPatch\(", read(p))) for p in cs)
+    points, targets = 0, set()
+    for p in cs:
+        for arg in patch_attrs(read(p)):
+            points += 1
+            ty, me = parse_patch_args(arg)
+            if ty and me:
+                targets.add((ty, me))
+    patch_types = len({t for t, _m in targets})
 
     tool_scripts = [f for f in os.listdir(tools_dir)]
     tool_lines = sum(len(read(os.path.join(tools_dir, f)).splitlines()) for f in tool_scripts)
@@ -63,7 +121,8 @@ def main():
     wine_n = len(re.findall(r'\["be_[^"]+"\]\s*=', block))
     wine_sum = sum(int(v) for v in re.findall(r"=\s*(\d+),", block))
 
-    files_total = sum(len(fs) for _d, _dn, fs in os.walk(ROOT) if ".git" not in _d)
+    files_total = sum(len(fs) for _d, _dn, fs in os.walk(ROOT)
+                      if ".git" not in os.path.relpath(_d, ROOT).split(os.sep))
     # 口径对齐：声明值在 repo-metrics.json 写盘之前统计，故此处排除该文件自身
     if os.path.isfile(os.path.join(ROOT, "manifest", "repo-metrics.json")):
         files_total -= 1
@@ -72,7 +131,9 @@ def main():
         "mods_self_authored": len([d for d in os.listdir(mods_dir) if os.path.isdir(os.path.join(mods_dir, d))]),
         "self_authored_cs_files": len(cs),
         "self_authored_cs_lines": cs_lines,
-        "harmony_patch_targets": patch_targets,
+        "harmony_patch_points": points,
+        "harmony_patch_targets": len(targets),
+        "harmony_patch_types": patch_types,
         "tool_scripts": len(tool_scripts),
         "tool_script_lines": tool_lines,
         "tweak_entries": len(tw),
